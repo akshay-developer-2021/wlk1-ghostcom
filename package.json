@@ -28,7 +28,7 @@
     "peerjs": "^1.5.4"
   },
   "devDependencies": {
-    "@playwright/test": "^1.64.0",
+    "@playwright/test": "^1.66.0",
     "@types/node": "^26.6.5",
     "peer": "^1.0.2",
     "rollup-plugin-visualizer": "^7.1.1",
