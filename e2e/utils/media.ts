@@ -28,7 +28,8 @@ export const FAKE_MIC_SCRIPT = (toneHz = 220): void => {
     if (!ctx) ctx = new Ctor({ sampleRate: 48000 });
     if (ctx.state === 'suspended') await ctx.resume().catch(() => {});
 
-    const dest = ctx.createMediaStreamDestination();
+    // Mono avoids WebKitGTK's broken non-interleaved stereo outgoing-audio path.
+    const dest = new MediaStreamAudioDestinationNode(ctx, { channelCount: 1 });
     const osc = ctx.createOscillator();
     osc.type = 'sine';
     osc.frequency.value = toneHz;

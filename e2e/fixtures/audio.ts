@@ -48,7 +48,8 @@ export async function injectTxTrack(page: Page, freq: number, durationMs: number
     for (let i = 0; i < length; i++) data[i] = Math.sin((2 * Math.PI * f * i) / rate) * 0.5;
     const source = ctx.createBufferSource();
     source.buffer = buffer;
-    const dest = ctx.createMediaStreamDestination();
+    // Mono avoids WebKitGTK's broken non-interleaved stereo outgoing-audio path.
+    const dest = new MediaStreamAudioDestinationNode(ctx, { channelCount: 1 });
     source.connect(dest);
     /* A tap on the SAME context: the generator's own word on what it
        rendered, readable later without MediaRecorder (WebKitGTK does not

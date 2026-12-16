@@ -55,7 +55,8 @@ export function getSilentTrack(): MediaStreamTrack | null {
       }
     }
     if (silentCtx.state === 'suspended') silentCtx.resume().catch(() => {});
-    const dest = silentCtx.createMediaStreamDestination();
+    // Mono avoids WebKitGTK's broken non-interleaved stereo outgoing-audio path.
+    const dest = new MediaStreamAudioDestinationNode(silentCtx, { channelCount: 1 });
     const osc = silentCtx.createOscillator();
     const gain = silentCtx.createGain();
     gain.gain.value = 0;                       // digital silence, DSP-cheap
